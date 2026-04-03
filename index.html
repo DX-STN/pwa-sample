@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ミニマルPWA</title>
+
+  <!-- PWA用のmanifest -->
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- テーマカラーやアイコン系は最低限 -->
+  <meta name="theme-color" content="#1976d2">
+
+  <!-- モバイル向け表示 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+  <h1>ミニマルPWA</h1>
+  <p>このページをホーム画面に追加するとPWAっぽく動きます。</p>
+
+  <script>
+    // Service Worker の登録
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registered', reg))
+          .catch(err => console.log('SW registration failed', err));
+      });
+    }
+  </script>
+</body>
+</html>
