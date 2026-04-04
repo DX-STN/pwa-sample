@@ -1,7 +1,8 @@
 {
   "name": "ミニマルPWAサンプル",
-  "short_name": "PWAサンプル",
-  "start_url": "/index.html",
+  "short_name": "ミニPWA",
+  "start_url": "/pwa-sample/",
+  "scope": "/pwa-sample/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1976d2",
