@@ -12,21 +12,82 @@
 
   <!-- モバイル向け表示 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      /* スプラッシュ用の全画面レイヤー */
+      #splash {
+        position: fixed;
+        inset: 0;
+        background: white; /* 必要ならテーマカラーに変更可 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 1;
+        transition: opacity 0.6s ease;
+      }
 
+      #splash img {
+        width: 96px;
+        height: 96px;
+      }
+
+      /* フェードアウト後はクリックを通す */
+      #splash.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* 本体の最初は非表示に近い状態にしてもOK（任意）*/
+      #app {
+        oracity: 1;
+        transition: opacity 0.3s ease;
+      }
+
+      body.ready #app {
+        opacity: 1;
+      }
+    </style>
 </head>
+  
 <body>
-  <h1>ミニマルPWA</h1>
-  <p>このページをホーム画面に追加するとPWAっぽく動きます。</p>
+  <!--- スプラッシュ画面 --->
+  <div id="splash">
+    <img src="icon-192.png" alt="アプリアイコン">
+  </div>
 
+  <!---  --->
+  <div id="app">
+    <h1>ミニマルPWA</h1>
+    <p>このページをホーム画面に追加するとPWAっぽく動きます。</p>
+  </div>
+  
   <script>
     // Service Worker の登録
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js')
-          .then(reg => console.log('SW registered', reg))
-          .catch(err => console.log('SW registration failed', err));
+        navigator.serviceWorker.register('sw.js').then(() => {
+          console.log('SW registered');
+        }).catch(console.error);
       });
     }
+
+    // 
+    window.addEventListener('load', () => {
+      const minSplashTime = 900; // 0.9
+
+      const start = Date.now();
+      function hideSplash() {
+        const passed = Date.now() - start;
+        const rest = Math.max(0, minSplashTime - passed);
+        setTimeout(() => {
+          document.body.classList.add('ready');
+          const splash = document.getElementById('splash');
+          if (splash) splash.classList.add('hidden');
+        }, rest);
+      }
+
+      hideSplash();
+    });
   </script>
 </body>
 </html>
