@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
       /* スプラッシュ用の全画面レイヤー */
-      #splash {
+      #splashX {
         position: fixed;
         inset: 0;
         background: white; /* 必要ならテーマカラーに変更可 */
@@ -32,18 +32,18 @@
       }
 
       /* フェードアウト後はクリックを通す */
-      #splash.hidden {
+      #splash.hiddenX {
         opacity: 0;
         pointer-events: none;
       }
 
       /* 本体の最初は非表示に近い状態にしてもOK（任意）*/
       #app {
-        oracity: 1;
+        opacity: 1;
         transition: opacity 0.3s ease;
       }
 
-      body.ready #app {
+      body.ready #appX {
         opacity: 1;
       }
     </style>
